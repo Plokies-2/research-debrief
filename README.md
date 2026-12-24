@@ -1,62 +1,100 @@
-# Research Result Slides
+# Research Debrief
 
-![Research Result Slides: the research owl presents its findings](banner.png)
+<p align="center">
+  <img src="banner.png" alt="The research owl presents results with a pointer" width="480">
+</p>
 
-[한국어 안내](README.ko.md)
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/Language-English-245B78?style=flat-square" alt="English"></a>
+  <a href="README.ko.md"><img src="https://img.shields.io/badge/Language-%ED%95%9C%EA%B5%AD%EC%96%B4-245B78?style=flat-square" alt="한국어"></a>
+</p>
 
-**Come back to a presentation, not a folder of outputs.**
+<h3 align="center">Come back to research you can present.</h3>
 
-Let your coding agent finish an empirical research task while you are away. When you return, ask for a concise, standalone economics presentation: editable LaTeX Beamer plus a compiled PDF, grounded in the completed work.
+<p align="center">
+  Let your coding agent complete the analysis while you are away.<br>
+  Return to seminar-ready, editable LaTeX Beamer slides, not a wall of text.
+</p>
 
-The audience should not need to know your project history. Internal names such as `v3` become substantive descriptions; estimates, sample restrictions and uncertainty remain traceable to their original sources. The skill does not choose new specifications or re-estimate results to make a better story.
+<p align="center">
+  <a href="#see-the-difference">Before and after</a> ·
+  <a href="#evaluation">Evaluation</a> ·
+  <a href="#what-it-does">How it works</a> ·
+  <a href="#try-it">Example requests</a> ·
+  <a href="#install-for-codex">Install</a> ·
+  <a href="#documentation">Docs</a> ·
+  <a href="https://github.com/Plokies-2/research-debrief/issues">Issues</a>
+</p>
+
+---
+
+## Why
+
+Your agent has been working while you were away. When you come back, the analysis is done, but you have to work through a dense report, scattered outputs, and internal model names before you can explain what it found.
+
+Research Debrief turns that completed work into a presentation you can read, revise and use in an economics seminar. It stays grounded in the saved estimates and does not change the analysis.
+
+## See the difference
+
+We gave independent agents the same completed synthetic research and the same simple request: **"Summarize the results in a PDF."** The ordinary agent produced a written report. With Research Debrief, the agent produced economics-style slides and editable TeX. We repeated the comparison in Korean.
+
+| Before: ordinary PDF request | After: same request with Research Debrief |
+|---|---|
+| <img src="examples/pdf-request/en/before/preview.png" alt="English prose report" width="300"> | <img src="examples/pdf-request/en/after/main-table.png" alt="Economics-style Beamer regression table" width="480"> |
+| English: [PDF](examples/pdf-request/en/before/report.pdf) · [Word](examples/pdf-request/en/before/report.docx) | English: [PDF](examples/pdf-request/en/after/slides.pdf) · [TeX](examples/pdf-request/en/after/slides.tex) |
+| Korean: [PDF](examples/pdf-request/ko/before/report.pdf) · [Word](examples/pdf-request/ko/before/report.docx) | Korean: [PDF](examples/pdf-request/ko/after/slides.pdf) · [TeX](examples/pdf-request/ko/after/slides.tex) |
+
+The Word files are editable counterparts of the independently generated prose PDFs. They were not the original output format. Both presentations and reports accurately convey the hypothetical results; the difference is how they communicate them. The slide counts (five and six) reflect this small study, not a page limit.
+
+## Evaluation
+
+We compared one matched synthetic project per language, with and without the skill. All four outputs reported the main estimate correctly and distinguished the direct subgroup contrast from the two separate significant estimates. The skill runs used conventional starred regression tables and preserved the underlying source references in TeX. This is evidence of a difference in delivery format, not a general claim of superior statistical accuracy.
+
+[Exact request, evaluation and all source artifacts](examples/pdf-request/README.md) · [Reproducible synthetic research](examples/benchmark/research)
 
 ## What it does
 
-- Organizes the economic question, identification, main estimates, meaningful robustness and interpretation.
-- Produces editable regression tables with parenthesized standard errors, verified significance stars, direct contrast tests and visible specification differences.
-- Explains effects in meaningful units and states what the evidence cannot establish.
-- Compiles and visually checks the output without changing the analysis.
+- Tells the research story for a first-time audience: question, identification, main results, meaningful robustness, and economic interpretation.
+- Translates internal IDs such as `v3` and code variable names into clear economic concepts, preserving traceability in TeX comments.
+- Formats editable regression tables with parenthesized standard errors, verified significance stars, and visible specification differences.
+- Uses the familiar blue Madrid Beamer theme, unless the project specifies another template. Lets the research scope determine the number of slides.
+- Checks numerical results against saved evidence, compiles the TeX, and inspects the PDF without changing the underlying analysis.
 
-![Editable sample regression table with standard errors and significance stars](preview.png)
+## Try it
 
-## With and without the skill
+> Summarize the results in a PDF.
 
-We gave four independent agents the same synthetic research project and the same presentation request, twice in English and twice in Korean (one with the draft skill and one without it per language). All four understood the research and avoided internal run IDs. The skill runs additionally used conventional regression stars, explicit table-level specification rows and source mappings in TeX comments. The controls produced useful confidence-interval plots, so we retained that option in the refined skill.
+> Use `$research-result-slides` to prepare an economics seminar presentation from these estimates.
 
-| Language | No dedicated skill | With the draft skill |
-|---|---|---|
-| English | [PDF](examples/benchmark/en-control/presentation.pdf) | [PDF](examples/benchmark/en-skill/presentation.pdf) |
-| Korean | [PDF](examples/benchmark/ko-control/presentation.pdf) | [PDF](examples/benchmark/ko-skill/presentation.pdf) |
-
-[See the exact prompt, source files, observed differences, and limitations.](examples/benchmark/README.md) This is one matched example per language, not a claim of general performance superiority.
+> Update the existing slides to reflect the new estimates, preserving the original analysis.
 
 ## Install for Codex
 
 Copy the research-result-slides/ folder into your Codex skills directory (usually ~/.codex/skills/, or $CODEX_HOME/skills/ if configured). For example:
 
 ~~~bash
-git clone https://github.com/Plokies-2/research-result-slides.git
+git clone https://github.com/Plokies-2/research-debrief.git
 mkdir -p ~/.codex/skills
-cp -R research-result-slides/research-result-slides ~/.codex/skills/
+cp -R research-debrief/research-result-slides ~/.codex/skills/
 ~~~
 
 On Windows PowerShell, after cloning:
 
 ~~~powershell
 New-Item -ItemType Directory -Force "$HOME\.codex\skills" | Out-Null
-Copy-Item -Recurse .\research-result-slides\research-result-slides "$HOME\.codex\skills\"
+Copy-Item -Recurse .\research-debrief\research-result-slides "$HOME\.codex\skills\"
 ~~~
 
 If an older copy is already installed, review before replacing it. Start a fresh session if skill discovery has already run.
 
-Example request: "Use $research-result-slides to turn these saved regression results into a short research presentation. Keep the TeX editable, verify the estimates, and compile a PDF."
+A specified prose report or non-slide output format takes precedence.
 
-## Example
+## Documentation
 
 The English example builds with a LaTeX installation providing Beamer and booktabs:
 
 ~~~bash
-cd research-result-slides/research-result-slides/assets
+cd research-debrief/research-result-slides/assets
 pdflatex -interaction=nonstopmode -halt-on-error results.tex
 pdflatex -interaction=nonstopmode -halt-on-error results.tex
 ~~~

@@ -1,0 +1,122 @@
+% !TeX program = pdflatex
+% Source: completed synthetic study; all numerical estimates taken from results.csv.
+\documentclass[10pt,aspectratio=169,xcolor=dvipsnames]{beamer}
+\usetheme{Madrid}
+\setbeamertemplate{blocks}[default]
+\usepackage{booktabs,amsmath,amssymb}
+\definecolor{navy}{HTML}{3131B2}
+\definecolor{muted}{HTML}{555555}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{itemize item}{fg=NavyBlue}
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=6mm,text margin right=6mm}
+\newcommand{\sig}[1]{\makebox[1.35em][l]{\textsuperscript{\scriptsize #1}}}
+\newcommand{\siglegend}{\(\,^{*}p<0.10,\ ^{**}p<0.05,\ ^{***}p<0.01\)}
+\newcommand{\key}[1]{\textcolor{navy}{\textbf{#1}}}
+\title[SMS reminders and attendance]{Do SMS reminders increase first-class attendance?}
+\author[Synthetic study]{Synthetic randomized study}
+\date{}
+\begin{document}
+
+\begin{frame}[plain]
+  \vfill
+  {\centering
+    {\color{navy}\LARGE\bfseries\inserttitle\par}
+    \vspace{5mm}
+    {\large Random assignment across hypothetical training courses\par}
+    \vspace{8mm}
+    {\small\color{muted}Illustrative experiment using simulated data\par}
+  }
+  \vfill
+\end{frame}
+
+% Design and interpretation: WORK_LOG.md; analysis.do (assignment and outcome generation).
+\begin{frame}{How is the reminder effect measured?}
+  \begin{itemize}\setlength{\itemsep}{3mm}
+    \item \key{Sample:} 2,400 enrolled adults in 120 courses across 12 hypothetical regions (20 adults per course).
+    \item \key{Assignment:} five of ten courses in each region are randomly assigned one SMS reminder the evening before class; the remaining courses are controls.
+    \item \key{Outcome:} whether each enrolled adult attends the first scheduled class. All enrolled adults remain in the main sample.
+    \item \key{Estimand:} the intent-to-treat effect of course assignment to the reminder, not the effect of receiving or reading it.
+  \end{itemize}
+  \vspace{2mm}
+  \small The analysis uses equally weighted participant observations, with uncertainty clustered by course.
+\end{frame}
+
+% results.csv: main, v3_s1, v3_s2, v3_s3; treatment_sms. Proportions rescaled by 100.
+% p = .000052526677, .0000082071438, .000011113644. Main control mean .44499999.
+\begin{frame}{Assigned reminders raise first-class attendance}
+  \begin{center}\small
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      & (1) Unadjusted & (2) Region FE & (3) Adjusted\\
+      \midrule
+      Assigned SMS (pp) & $10.92$\sig{***} & $10.92$\sig{***} & $10.89$\sig{***}\\
+      & (2.60)\sig{} & (2.34)\sig{} & (2.37)\sig{}\\
+      \midrule
+      Region fixed effects & No & Yes & Yes\\
+      Baseline characteristics & No & No & Yes\\
+      Control mean (\%) & 44.50 & 44.50 & 44.50\\
+      Participants & 2,400 & 2,400 & 2,400\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \vspace{4mm}
+  \small\key{Magnitude:} around 11 more attendees per 100 enrolled adults. The estimate barely changes when region effects and baseline characteristics are added.
+  \par\medskip\scriptsize\color{muted}
+  OLS; baseline controls are age, employment and previous enrollment. Course-clustered standard errors in parentheses (120 clusters, 119 degrees of freedom).
+  Two-sided tests: \siglegend.
+\end{frame}
+
+% results.csv: hetero, v3_h0, v3_h1, v3_diff. Rescaled by 100.
+% p = .0089523094, .000026333706, .16523241. Direct contrast from interaction term.
+\begin{frame}{Does the effect differ by baseline employment?}
+  \begin{center}\small
+    \renewcommand{\arraystretch}{1.17}
+    \begin{tabular}{@{}lcc@{}}
+      \toprule
+      & Estimate (pp) & $p$-value\\
+      \midrule
+      Not employed & $8.13$\sig{***} & .0090\\
+      & (3.06)\sig{} & \\
+      Employed & $13.68$\sig{***} & $<$ .001\\
+      & (3.13)\sig{} & \\
+      \midrule
+      Employed minus not employed & $5.55$\sig{} & .165\\
+      (direct contrast) & (3.98)\sig{} & \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \vspace{3mm}
+  \small\key{Interpretation:} both estimated effects are positive, but the direct difference is not statistically significant at the 10\% level. This does not establish equal effects.
+  \par\smallskip\scriptsize\color{muted}
+  Single interacted OLS model with region fixed effects, age and previous enrollment; 2,400 participants (full sample). Course-clustered standard errors (120 clusters; df = 119). Exploratory, unadjusted for multiple testing. Two-sided tests: \siglegend.
+\end{frame}
+
+% results.csv: main v3_s3 and robust v4_noprev. Restricted sample p = .00017156283.
+% analysis.log: previous_enrollee collinear in restricted sample; omitted.
+\begin{frame}{Effect among adults with no previous enrollment}
+  \begin{center}\small
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}lcc@{}}
+      \toprule
+      & All adults & No previous enrollment\\
+      \midrule
+      Assigned SMS (pp) & $10.89$\sig{***} & $10.80$\sig{***}\\
+      & (2.37)\sig{} & (2.78)\sig{}\\
+      Region fixed effects & Yes & Yes\\
+      Baseline characteristics & Yes & Age and employment\\
+      Control mean (\%) & 44.50 & 42.82\\
+      Participants & 2,400 & 1,482\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \vspace{2mm}
+  \small\key{Takeaway:} the positive attendance effect is similar in the restricted sample, but this is a subpopulation comparison, not a same-sample robustness check.
+  \par\medskip
+  \small\key{Scope:} these simulated results illustrate how reminder assignment could affect first-class attendance. They are not real-world policy evidence; delivery, later attendance, costs and long-run effects are unobserved.
+  \par\smallskip\scriptsize\color{muted}
+  OLS; previous enrollment is constant in the restricted sample and omitted. Course-clustered standard errors (120 clusters; df = 119). Two-sided tests: \siglegend.
+\end{frame}
+\end{document}

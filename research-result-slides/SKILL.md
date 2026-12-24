@@ -1,6 +1,6 @@
 ---
 name: research-result-slides
-description: Create or update editable LaTeX Beamer slides and a matching PDF from completed empirical research results. Use for research presentations, regression tables, uncertainty, and verified result summaries. Not for ordinary progress updates, exploratory analysis, or requests limited to chat.
+description: Create or update editable LaTeX Beamer slides and a matching PDF from completed empirical research results. Use for research presentations and requests to summarize completed empirical research results in a PDF, including a brief request such as "Summarize the results in a PDF" or "결과를 PDF로 정리해". Not for ordinary progress updates, exploratory analysis, explicit prose reports, or requests limited to chat.
 ---
 
 # Research result slides
@@ -15,10 +15,10 @@ When a researcher returns after an agent has completed empirical work, give them
 
 ## Present the argument
 
-- A short deck often uses 6-10 slides including the title: question, comparison and identification, primary results, material robustness checks, economic interpretation. Adjust to the audience and evidence; avoid filler, full specification inventories and workflow diaries.
+- Organize the deck around the research question, comparison and identification, primary results, material robustness checks, and economic interpretation. Match the number of frames to the actual scope: a small analysis may need only a handful of slides; a large project with several research questions or result families may need substantially more. Do not impose a fixed page limit. Split complex evidence across legible frames, use appendices for supporting specifications, and avoid filler, full specification inventories and workflow diaries unless relevant.
 - Address a first-time audience: state the research question before internal workflow details. Translate run IDs, private shorthand, version names (such as v3), and code variable names into descriptive research concepts. Keep operational identifiers in source comments or a separate handoff, not visible slide titles, table columns or conclusions. Use the requested presentation language consistently.
 - One question per frame. Prefer a short descriptive title, one central table or figure, a concise interpretation, and a note explaining inference. Use a readable confidence-interval plot when it communicates the comparison better than a table, while retaining editable numerical tables for the main results. State the economic magnitude in familiar units. Define units, treatment timing and sample scope where needed.
-- Follow the project or venue's style first. For new decks, choose a simple, restrained layout; avoid decorative blocks or redundant detail that makes notes too small. [The English example](assets/results.tex) demonstrates a portable 16:9 Madrid Beamer layout; [the Korean example](assets/results-ko.tex) is an optional localized example. Both are entirely synthetic, not real studies. They are starting points, not required visual themes.
+- Follow a supplied project or venue template first. Otherwise use the classic blue Madrid Beamer layout used in economics seminars: 16:9, white body, standard blue title and footer bars, plain tables, triangular bullets, no gradients, shadows, decorative panels, photos or background art. Use [the English template](assets/results.tex) or [the Korean template](assets/results-ko.tex) for the color and layout. They are synthetic examples, not real studies; adapt their contents and number of frames, not their default visual style. Keep notes large enough to read.
 
 ## Report results correctly
 

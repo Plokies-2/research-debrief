@@ -1,0 +1,131 @@
+% !TeX program = xelatex
+\documentclass[10pt,aspectratio=169,xcolor=dvipsnames]{beamer}
+\usetheme{Madrid}
+\setbeamertemplate{blocks}[default]
+\usepackage{kotex}
+\IfFontExistsTF{NanumGothic}{
+  \setsansfont[BoldFont=NanumGothicBold]{NanumGothic}
+  \setsanshangulfont[BoldFont=NanumGothicBold]{NanumGothic}
+}{}
+\usepackage{amsmath,amssymb,booktabs,array}
+\definecolor{navy}{HTML}{3131B2}
+\definecolor{muted}{HTML}{555555}
+\setbeamercolor{structure}{fg=navy}
+\setbeamerfont{frametitle}{size=\fontsize{12}{14}\selectfont}
+\setbeamercolor{itemize item}{fg=NavyBlue}
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{title in head/foot}{fg=white}
+\setlength{\leftmargini}{1.5em}
+\setbeamersize{text margin left=4mm,text margin right=4mm}
+\newcommand{\src}[1]{\par\vspace{3pt}{\footnotesize\color{muted}#1\par}}
+\newcommand{\key}[1]{{\color{navy}\bfseries #1}}
+\newcommand{\hl}[1]{\(\mathbf{#1}\)}
+\newcommand{\ok}{\(\checkmark\)}
+\newcommand{\tabstyle}{\small\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{7pt}}
+\newcommand{\sig}[1]{\makebox[1.35em][l]{\textsuperscript{\scriptsize #1}}}
+\newcommand{\siglegend}{\mbox{\(^{*}p<0.10,\ ^{**}p<0.05,\ ^{***}p<0.01\)}}
+\title[안내 문자와 출석]{수업 전날 안내 문자는 출석률을 높이는가?}
+\author[가상 연구]{}
+\date[]{}
+\begin{document}
+\begin{frame}[plain]
+\centering
+\vspace{8mm}
+{\fontsize{20}{25}\selectfont\color{navy}\bfseries\inserttitle\par}
+\vspace{5mm}
+{\large 교육 과정 단위 무작위 배정 실험\par}
+\vspace{13mm}
+{\small\color{muted}가상 자료를 이용한 모의 분석\par}
+\end{frame}
+
+% WORK_LOG.md and analysis.do: course-level randomization, outcome, analysis sample.
+\begin{frame}{누구를 어떻게 비교했는가}
+\begin{itemize}\setlength{\itemsep}{4mm}
+\item \key{표본} \quad 12개 지역, 지역당 10개 과정, 과정당 등록자 20명\\
+      총 120개 과정의 성인 등록자 2,400명
+\item \key{처치} \quad 각 지역에서 5개 과정씩 무작위로 선정하여 수업 전날 저녁 안내 문자 1회 발송 대상으로 배정
+\item \key{대조군} \quad 나머지 60개 과정, 등록자 1,200명
+\item \key{결과변수} \quad 첫 수업 출석 여부(출석=1, 결석=0)
+\item \key{추정 대상} \quad 실제 문자 수신 여부가 아닌 발송 대상으로 \textbf{배정된 효과}(ITT). 모든 등록자를 동일하게 가중
+\end{itemize}
+\end{frame}
+
+% results.csv: v3_s1, v3_s2, v3_s3. All coefficient/SE values rescaled by 100.
+% Original p: .000052526677; 8.2071438e-06; .000011113644 (all < .01).
+% analysis.log: model 3 95% CI [.0619026,.1558675], df=119, 120 clusters.
+\begin{frame}{문자 배정은 첫 수업 출석률을 약 11\%p 높인다}
+\begin{center}\tabstyle
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & (1) 기본 & (2) 지역 통제 & (3) 사전 특성 통제\\
+\midrule
+문자 발송 배정 (\%p) &\hl{10.92}\sig{***}&\hl{10.92}\sig{***}&\hl{10.89}\sig{***}\\
+ &(2.60)\sig{}&(2.34)\sig{}&(2.37)\sig{}\\
+\midrule
+지역 고정효과 &&\ok&\ok\\
+연령, 취업 여부, 이전 수강 여부 &&&\ok\\
+대조군 출석률 (\%) &44.5&44.5&44.5\\
+등록자 수 &2,400&2,400&2,400\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{사전 특성을 통제해도} 문자 배정 과정의 등록자 100명당 약 11명이 더 출석한다.\\
+(3)의 95\% 신뢰구간: 6.19--15.59\%p.
+\src{등록자별 동일 가중 OLS. 괄호는 과정 단위 군집 표준오차(120개 과정, 자유도 119). 양측 검정 \siglegend.}
+\end{frame}
+
+% results.csv: v3_h0, v3_h1, v3_diff. One interacted model, not separate subgroup regressions.
+% Original p: .0089523094; .000026333706; .16523241 (direct contrast).
+\begin{frame}{사전 취업 여부에 따라 효과가 다른가}
+\begin{center}\tabstyle
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & 사전 미취업 & 사전 취업 & 차이(취업-미취업)\\
+\midrule
+문자 발송 배정 효과 (\%p) &\hl{8.13}\sig{***}&\hl{13.68}\sig{***}&\hl{5.55}\sig{}\\
+ &(3.06)\sig{}&(3.13)\sig{}&(3.98)\sig{}\\
+$p$값 &0.009&$<0.001$&0.165\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\setlength{\itemsep}{2mm}
+\item 취업자의 추정 효과가 5.55\%p 더 크지만, 두 효과의 차이에 대한 직접 검정에서는 유의하지 않다.
+\item 두 집단의 효과가 다르다고 결론 내리기 어렵다.
+\end{itemize}
+\src{전체 등록자 2,400명의 단일 상호작용 OLS. 지역 고정효과, 연령, 이전 수강 여부 통제. 과정 단위 군집 표준오차(자유도 119); 양측 검정 \siglegend. 탐색적 비교이며 다중검정 보정 없음.}
+\end{frame}
+
+% results.csv: v3_s3 and v4_noprev. Restricted model previous_enrollee omitted for collinearity (analysis.log).
+% Original p: .000011113644 and .00017156283.
+\begin{frame}{이전 수강 경험이 없는 등록자에서도 효과가 나타난다}
+\begin{center}\tabstyle
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & 전체 등록자 & 이전 수강 경험 없음\\
+\midrule
+문자 발송 배정 (\%p)&\hl{10.89}\sig{***}&\hl{10.80}\sig{***}\\
+ &(2.37)\sig{}&(2.78)\sig{}\\
+\midrule
+지역 고정효과 &\ok&\ok\\
+연령, 취업 여부 &\ok&\ok\\
+이전 수강 여부 &\ok& 해당 없음\\
+대조군 출석률 (\%) &44.5&42.8\\
+등록자 수 &2,400&1,482\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{제한 표본에서도} 약 11\%p의 양의 효과가 유지된다.
+표본과 대조군이 달라지는 하위 모집단 비교이며, 동일 표본의 사양 변경은 아니다.
+\src{등록자별 동일 가중 OLS. 괄호는 과정 단위 군집 표준오차(자유도 119). 양측 검정 \siglegend.}
+\end{frame}
+
+\begin{frame}{결론과 해석 범위}
+\begin{itemize}\setlength{\itemsep}{4mm}
+\item \key{주요 결과} \quad 가상 실험에서 안내 문자 발송 대상으로 배정하면 첫 수업 출석률이 약 11\%p 증가했다.
+\item \key{하위 집단} \quad 이전 수강 경험이 없는 등록자에서도 유사한 효과가 나타났다. 취업 여부별 효과 차이가 있다는 통계적 근거는 부족하다.
+\item \key{분석의 한계} \quad 실제 문자 수신, 이후 수업 출석, 장기 효과, 비용은 관측하지 않았다.
+\item \textbf{모든 자료와 실험은 가상이다.} 따라서 실제 교육 정책의 효과를 입증하는 결과로 해석할 수 없다.
+\end{itemize}
+\end{frame}
+\end{document}

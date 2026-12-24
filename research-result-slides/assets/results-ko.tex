@@ -2,6 +2,7 @@
 % 가상 예제다. 새 연구의 질문, 자료, 수치, 검정과 해석으로 교체한다.
 \documentclass[10pt,aspectratio=169,xcolor=dvipsnames]{beamer}
 \usetheme{Madrid}
+\setbeamertemplate{blocks}[default]
 \usepackage{kotex}
 \IfFontExistsTF{NanumGothic}{
   \setsansfont[BoldFont=NanumGothicBold]{NanumGothic}
@@ -11,6 +12,7 @@
 \usetikzlibrary{arrows.meta,positioning}
 \definecolor{navy}{HTML}{3131B2}
 \definecolor{muted}{HTML}{555555}
+\setbeamercolor{structure}{fg=navy}
 \setbeamerfont{frametitle}{size=\fontsize{12}{14}\selectfont}
 \setbeamercolor{itemize item}{fg=NavyBlue}
 \setbeamertemplate{itemize item}[triangle]
@@ -24,7 +26,7 @@
 \newcommand{\key}[1]{{\color{navy}\bfseries #1}}
 \newcommand{\hl}[1]{\(\mathbf{#1}\)}
 \newcommand{\ok}{\(\checkmark\)}
-\newcommand{\softbox}[1]{\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=3mm]{question}#1\end{beamercolorbox}}
+\newcommand{\softbox}[1]{\begin{beamercolorbox}[wd=\linewidth,sep=3mm]{question}#1\end{beamercolorbox}}
 \newcommand{\tabstyle}{\small\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{8pt}}
 \newcommand{\sig}[1]{\makebox[1.35em][l]{\textsuperscript{\scriptsize #1}}}
 \newcommand{\siglegend}{\mbox{\(^{*}p<0.10,\ ^{**}p<0.05,\ ^{***}p<0.01\)}}
