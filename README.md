@@ -1,7 +1,7 @@
 # Research Debrief
 
 <p align="center">
-  <img src="banner.png" alt="The research owl presents results with a pointer" width="480">
+  <img src="assets/research-owl.png" alt="The research owl presents results with a pointer" width="480">
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
   <a href="#evaluation">Evaluation</a> ·
   <a href="#what-it-does">How it works</a> ·
   <a href="#try-it">Example requests</a> ·
-  <a href="#install-for-codex">Install</a> ·
+  <a href="#install">Install</a> ·
   <a href="#documentation">Docs</a> ·
   <a href="https://github.com/Plokies-2/research-debrief/issues">Issues</a>
 </p>
@@ -40,17 +40,17 @@ We gave independent agents the same completed synthetic research and the same si
 
 | Before: ordinary PDF request | After: same request with Research Debrief |
 |---|---|
-| <img src="examples/pdf-request/en/before/preview.png" alt="English prose report" width="300"> | <img src="examples/pdf-request/en/after/main-table.png" alt="Economics-style Beamer regression table" width="480"> |
-| English: [PDF](examples/pdf-request/en/before/report.pdf) · [Word](examples/pdf-request/en/before/report.docx) | English: [PDF](examples/pdf-request/en/after/slides.pdf) · [TeX](examples/pdf-request/en/after/slides.tex) |
-| Korean: [PDF](examples/pdf-request/ko/before/report.pdf) · [Word](examples/pdf-request/ko/before/report.docx) | Korean: [PDF](examples/pdf-request/ko/after/slides.pdf) · [TeX](examples/pdf-request/ko/after/slides.tex) |
+| <img src="examples/english/before/preview.png" alt="English prose report" width="300"> | <img src="examples/english/after/main-table.png" alt="Economics-style Beamer regression table" width="480"> |
+| English: [PDF](examples/english/before/report.pdf) | English: [PDF](examples/english/after/slides.pdf) · [TeX](examples/english/after/slides.tex) |
+| Korean: [PDF](examples/korean/before/report.pdf) | Korean: [PDF](examples/korean/after/slides.pdf) · [TeX](examples/korean/after/slides.tex) |
 
-The Word files are editable counterparts of the independently generated prose PDFs. They were not the original output format. Both presentations and reports accurately convey the hypothetical results; the difference is how they communicate them. The slide counts (five and six) reflect this small study, not a page limit.
+Both presentations and reports accurately convey the hypothetical results; the difference is how they communicate them. The slide counts (five and six) reflect this small study, not a page limit.
 
 ## Evaluation
 
 We compared one matched synthetic project per language, with and without the skill. All four outputs reported the main estimate correctly and distinguished the direct subgroup contrast from the two separate significant estimates. The skill runs used conventional starred regression tables and preserved the underlying source references in TeX. This is evidence of a difference in delivery format, not a general claim of superior statistical accuracy.
 
-[Exact request, evaluation and all source artifacts](examples/pdf-request/README.md) · [Reproducible synthetic research](examples/benchmark/research)
+[Exact request, evaluation and all source artifacts](examples/README.md) · [Reproducible synthetic research](examples/research)
 
 ## What it does
 
@@ -68,33 +68,96 @@ We compared one matched synthetic project per language, with and without the ski
 
 > Update the existing slides to reflect the new estimates, preserving the original analysis.
 
-## Install for Codex
+## Install
 
-Copy the research-result-slides/ folder into your Codex skills directory (usually ~/.codex/skills/, or $CODEX_HOME/skills/ if configured). For example:
+Research Debrief is a single standard Agent Skill, not an MCP server or a separate plugin for each platform. Download the [latest skill ZIP](https://github.com/Plokies-2/research-debrief/releases/latest), extract it, and open a terminal in the folder containing `research-result-slides/`. Alternatively:
 
-~~~bash
+```bash
 git clone https://github.com/Plokies-2/research-debrief.git
-mkdir -p ~/.codex/skills
-cp -R research-debrief/research-result-slides ~/.codex/skills/
-~~~
+cd research-debrief
+```
 
-On Windows PowerShell, after cloning:
+Install for your agent (expand one section). If a copy already exists, review it before replacing it.
 
-~~~powershell
-New-Item -ItemType Directory -Force "$HOME\.codex\skills" | Out-Null
-Copy-Item -Recurse .\research-debrief\research-result-slides "$HOME\.codex\skills\"
-~~~
+<details>
+<summary><strong>Codex</strong></summary>
 
-If an older copy is already installed, review before replacing it. Start a fresh session if skill discovery has already run.
+macOS / Linux:
 
-A specified prose report or non-slide output format takes precedence.
+```bash
+mkdir -p ~/.agents/skills
+cp -R research-result-slides ~/.agents/skills/
+```
+
+Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
+Copy-Item -Recurse .\research-result-slides "$HOME\.agents\skills\"
+```
+
+For project-only installation, use .agents/skills/ in the project root. If an older Codex installation uses ~/.codex/skills/, use that existing location instead; avoid duplicate copies.
+
+In a fresh session, invoke `$research-result-slides` or ask to summarize saved research results in a PDF. [Official skill documentation](https://developers.openai.com/plugins/concepts/skills)
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+macOS / Linux:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R research-result-slides ~/.claude/skills/
+```
+
+Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse .\research-result-slides "$HOME\.claude\skills\"
+```
+
+For project-only installation, copy into .claude/skills/ at the project root. Claude web and Cowork require account or project skill registration separately.
+
+In a fresh session, invoke `/research-result-slides` or ask to summarize saved research results in a PDF. [Official skill documentation](https://code.claude.com/docs/en/skills)
+
+</details>
+
+<details>
+<summary><strong>Google Antigravity</strong></summary>
+
+macOS / Linux:
+
+```bash
+mkdir -p ~/.gemini/config/skills
+cp -R research-result-slides ~/.gemini/config/skills/
+```
+
+Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.gemini\config\skills" | Out-Null
+Copy-Item -Recurse .\research-result-slides "$HOME\.gemini\config\skills\"
+```
+
+This path is shared by the App, CLI and IDE. For project-only installation, use .agents/skills/. Avoid a duplicate if you already installed the same skill in a shared discovery location.
+
+In a fresh session, invoke `/research-result-slides` or ask to summarize saved research results in a PDF. [Official skill documentation](https://antigravity.google/docs/skills/)
+
+</details>
+
+Installation locations follow each agent’s documented Agent Skills format. The included slide comparisons were generated with Codex; Claude Code and Antigravity model behavior has not been benchmarked.
+
+LaTeX is required to compile PDFs. The default English template uses pdfLaTeX; the Korean template uses XeLaTeX, ko.TeX, and a Korean font. Python 3 is optional for the significance helper. Explicit requests for prose or another output format take precedence.
 
 ## Documentation
 
 The English example builds with a LaTeX installation providing Beamer and booktabs:
 
 ~~~bash
-cd research-debrief/research-result-slides/assets
+cd research-result-slides/assets
 pdflatex -interaction=nonstopmode -halt-on-error results.tex
 pdflatex -interaction=nonstopmode -halt-on-error results.tex
 ~~~

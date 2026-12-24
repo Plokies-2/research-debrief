@@ -36,7 +36,7 @@ The refined skill retains the core evidence and table safeguards, but now explic
 
 ## Reproduction
 
-The [research folder](research/) includes the exact synthetic input files, saved results, and internal work log. The do-file generates the data and estimates from a fixed seed. Run it in a separate working copy using Stata 18; it writes only the relative files in that directory. The original execution log is included with its license/account startup header omitted. No private research or statistical data are included.
+The [research folder](../research/) includes the exact synthetic input files, saved results, and internal work log. The do-file generates the data and estimates from a fixed seed. Run it in a separate working copy using Stata 18; it writes only the relative files in that directory. The original execution log is included with its license/account startup header omitted. No private research or statistical data are included.
 
 English outputs use pdfLaTeX; Korean outputs use XeLaTeX with Korean fonts. The existing PDF is supplied even if the local Korean font installation differs. Compile either TeX file twice with the corresponding compiler to resolve page counts.
 

@@ -13,4 +13,4 @@ __pycache__/
 /build/
 
 # Sanitized synthetic run supplied with the reproduction fixture.
-!examples/benchmark/research/analysis.log
+!examples/research/analysis.log
