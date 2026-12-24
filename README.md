@@ -9,11 +9,11 @@
   <a href="README.ko.md"><img src="https://img.shields.io/badge/Language-%ED%95%9C%EA%B5%AD%EC%96%B4-245B78?style=flat-square" alt="한국어"></a>
 </p>
 
-<h3 align="center">Come back to research you can present.</h3>
+<h3 align="center">Your agent’s research, presented in your own private seminar.</h3>
 
 <p align="center">
-  Let your coding agent complete the analysis while you are away.<br>
-  Return to seminar-ready, editable LaTeX Beamer slides, not a wall of text.
+  Let your agent run the analysis while you are away.<br>
+  Return to a research briefing in editable LaTeX Beamer slides and a PDF.
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 Your agent has been working while you were away. When you come back, the analysis is done, but you have to work through a dense report, scattered outputs, and internal model names before you can explain what it found.
 
-Research Debrief turns that completed work into a presentation you can read, revise and use in an economics seminar. It stays grounded in the saved estimates and does not change the analysis.
+Research Debrief lets your agent brief you on that completed work in your own private seminar, with slides you can read and revise. It stays grounded in the saved estimates and does not change the analysis.
 
 ## See the difference
 
