@@ -1,0 +1,199 @@
+% !TeX program = pdflatex
+% Presentation only. Source evidence: WORK_LOG.md, analysis.do, analysis.log, results.csv.
+% Rebuild: pdflatex --disable-installer presentation.tex (twice).
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usepackage{booktabs,amsmath,amssymb}
+\definecolor{navy}{HTML}{173852}
+\definecolor{teal}{HTML}{007D7C}
+\definecolor{muted}{HTML}{5D6B73}
+\definecolor{pale}{HTML}{EAF4F3}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{palette primary}{bg=navy,fg=white}
+\setbeamercolor{palette secondary}{bg=navy,fg=white}
+\setbeamercolor{palette tertiary}{bg=navy,fg=white}
+\setbeamercolor{frametitle}{bg=navy,fg=white}
+\setbeamercolor{block title}{bg=teal,fg=white}
+\setbeamercolor{block body}{bg=pale,fg=navy}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{\begin{beamercolorbox}[wd=.86\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=8mm]{palette primary}
+  \scriptsize SIMULATED EXPERIMENT \enspace\(\mid\)\enspace SMS reminders and attendance
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.14\paperwidth,ht=2.6ex,dp=1.1ex,center]{palette primary}
+  \scriptsize\insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}}
+\newcommand{\sig}[1]{\makebox[1.35em][l]{\textsuperscript{\scriptsize #1}}}
+\newcommand{\siglegend}{\(^{*}p<0.10,\ ^{**}p<0.05,\ ^{***}p<0.01\)}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\noteinfer}{Course-clustered SEs in parentheses; equal participant weights; two-sided \(t_{119}\) tests. \siglegend.}
+\title{Can a text reminder increase training attendance?}
+\date{}
+\begin{document}
+\begin{frame}[plain]
+  \vfill
+  {\small\color{teal}\bfseries LABOR AND EDUCATION ECONOMICS \enspace\(\mid\)\enspace SIMULATED EXPERIMENT\par}
+  \vspace{5mm}
+  {\color{navy}\LARGE\bfseries Can a text reminder increase\\training attendance?\par}
+  \vspace{4mm}
+  {\large\color{muted}A course-level randomized design and first-class attendance\par}
+  \vspace{8mm}
+  \begin{beamercolorbox}[wd=.92\textwidth,sep=2.7mm]{block body}
+    \small\textbf{Illustrative finding:} assignment to one SMS reminder raises first-class attendance by approximately 11 percentage points in the simulated sample.
+  \end{beamercolorbox}
+  \vfill
+  {\scriptsize\color{muted}Fictional participants and courses; not evidence from a field experiment.}
+\end{frame}
+
+% WORK_LOG.md and analysis.do: 120 courses, 12 regions, five treated courses per region.
+\begin{frame}{The intervention targets the first attendance decision}
+  \large Does assigning one SMS reminder the evening before the first scheduled class change attendance?
+  \vspace{4mm}
+  \begin{center}
+  {\color{navy}\Large\bfseries 12 regions \quad $\times$ \quad 10 courses \quad $\times$ \quad 20 adults}
+  \par\vspace{2mm}
+  {\color{teal}\large\bfseries 120 courses \qquad 2,400 enrolled adults}
+  \end{center}
+  \vspace{3mm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+    \begin{block}{Assigned reminder}
+    5 of 10 courses per region\\
+    60 courses; 1,200 adults\\
+    One SMS the evening before class
+    \end{block}
+    \column{.48\textwidth}
+    \begin{block}{Assigned control}
+    5 of 10 courses per region\\
+    60 courses; 1,200 adults\\
+    No assigned reminder
+    \end{block}
+  \end{columns}
+  \vspace{2mm}
+  \small The outcome is binary: attended the first scheduled class or not. All enrolled adults enter the main analysis, one observation each.
+\end{frame}
+
+% Specification: analysis.do, regress commands v3_s1--v3_s3.
+\begin{frame}{Random assignment identifies the simulated assignment effect}
+  \begin{block}{Estimand: intent to treat (ITT)}
+    The effect of assignment to the evening-before reminder, not the effect of actually receiving or reading a text.
+  \end{block}
+  \vspace{2mm}
+  \[
+  Y_{ic}=\alpha+\beta D_c+\lambda_{r(c)}+X_i'\gamma+\varepsilon_{ic}
+  \]
+  \small
+  \begin{itemize}\setlength{\itemsep}{2mm}
+    \item \textbf{Comparison:} randomly assigned reminder versus control within each hypothetical region.
+    \item \textbf{Estimator:} participant-level OLS for binary \(Y_{ic}\); \(D_c\) is course assignment. \(\beta\) is reported in percentage points.
+    \item \textbf{Specifications:} unadjusted, region fixed effects, and then region effects plus age, baseline employment and previous enrollment.
+    \item \textbf{Inference:} equally weighted participants; SEs clustered by course (120 clusters), two-sided \(t\) tests with 119 degrees of freedom.
+  \end{itemize}
+\end{frame}
+
+% results.csv: main v3_s1, v3_s2, v3_s3; estimate, se and control_mean multiplied by 100.
+% Original p-values .000052526677, .0000082071438, .000011113644.
+% analysis.log: v3_s3 CI [0.0619026, 0.1558675].
+\begin{frame}{Assignment increases attendance by about 11 points}
+  \begingroup\centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & (1) Unadjusted & (2) Region FE & (3) Full controls\\
+    \midrule
+    Assigned reminder (pp) & \textbf{10.92}\sig{***} & \textbf{10.92}\sig{***} & \textbf{10.89}\sig{***}\\
+    & (2.60)\sig{} & (2.34)\sig{} & (2.37)\sig{}\\
+    \midrule
+    Region fixed effects & No & Yes & Yes\\
+    Baseline controls & No & No & Yes\\
+    Control mean (\%) & 44.5 & 44.5 & 44.5\\
+    Participants & 2,400 & 2,400 & 2,400\\
+    \bottomrule
+  \end{tabular}\par\endgroup
+  \vspace{4mm}
+  \begin{beamercolorbox}[wd=\textwidth,sep=2.5mm]{block body}
+  \textbf{Economic magnitude:} about 11 additional first-class attendees per 100 assigned adults. The fully adjusted 95\% CI is 6.19 to 15.59 pp.
+  \end{beamercolorbox}
+  \vspace{2mm}
+  {\scriptsize\color{muted}Baseline controls: age, baseline employment and previous enrollment. Control mean is the attendance rate among all assigned-control adults. \noteinfer}
+\end{frame}
+
+% results.csv: hetero v3_h0, v3_h1, v3_diff; original p .0089523094, .000026333706, .16523241.
+% analysis.log: difference CI [-.0232134,.1342463]. Same interacted model, 2,400 observations.
+\begin{frame}{The employment gap is not statistically established}
+  \begingroup\centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Baseline employment & ITT (pp) & Two-sided \(p\)\\
+    \midrule
+    Not employed & 8.13\sig{***} & 0.009\\
+    & (3.06)\sig{} & \\
+    Employed & 13.68\sig{***} & $<0.001$\\
+    & (3.13)\sig{} & \\
+    \midrule
+    Employed minus not employed & 5.55\sig{} & 0.165\\
+    & (3.98)\sig{} & \\
+    \bottomrule
+  \end{tabular}\par\endgroup
+  \vspace{3mm}
+  \begin{beamercolorbox}[wd=\textwidth,sep=2.5mm]{block body}
+  The point estimate is larger for employed adults, but the direct interaction test does not reject equal effects (95\% CI for the gap: $-2.32$ to 13.42 pp).
+  \end{beamercolorbox}
+  \vspace{2mm}
+  {\scriptsize\color{muted}One interacted OLS model: region FE, age, previous enrollment; 2,400 adults across 120 courses. The gap uses the interaction's own SE and test. Exploratory analysis; no multiple-testing adjustment. \noteinfer}
+\end{frame}
+
+% results.csv: main v3_s3 and robust v4_noprev; p values .000011113644 and .00017156283.
+% analysis.log: restricted previous enrollment variable omitted due to collinearity; same 120 clusters.
+\begin{frame}{The estimate is similar for adults without prior enrollment}
+  \begingroup\centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    & All enrolled adults & No prior enrollment\\
+    \midrule
+    Assigned reminder (pp) & \textbf{10.89}\sig{***} & \textbf{10.80}\sig{***}\\
+    & (2.37)\sig{} & (2.78)\sig{}\\
+    \midrule
+    Region fixed effects & Yes & Yes\\
+    Age and baseline employment & Yes & Yes\\
+    Previous enrollment control & Yes & Constant (omitted)\\
+    Control mean (\%) & 44.5 & 42.8\\
+    Participants & 2,400 & 1,482\\
+    \bottomrule
+  \end{tabular}\par\endgroup
+  \vspace{4mm}
+  \begin{beamercolorbox}[wd=\textwidth,sep=2.5mm]{block body}
+    The positive estimate persists among those without previous enrollment. This is a different subpopulation, not a same-sample robustness check or an equality test.
+  \end{beamercolorbox}
+  \vspace{2mm}
+  {\scriptsize\color{muted}Each control mean refers to assigned-control adults in that column's sample. \noteinfer}
+\end{frame}
+
+\begin{frame}{What the simulated experiment establishes --- and what it cannot}
+  \begin{columns}[T,onlytextwidth]
+    \column{.51\textwidth}
+    {\color{teal}\Large\bfseries Supported within the simulation}
+    \vspace{2mm}
+    \begin{itemize}\setlength{\itemsep}{3mm}
+      \item Positive ITT of roughly 11 pp, stable across the three main specifications.
+      \item Similar magnitude among adults without previous enrollment.
+      \item No statistically established employment-effect difference.
+    \end{itemize}
+    \column{.45\textwidth}
+    {\color{navy}\Large\bfseries Not measured}
+    \vspace{2mm}
+    \begin{itemize}\setlength{\itemsep}{3mm}
+      \item SMS delivery, receipt or reading.
+      \item Attendance after the first class, persistence or long-run outcomes.
+      \item Costs or cost-effectiveness.
+    \end{itemize}
+  \end{columns}
+  \vspace{6mm}
+  \begin{block}{Takeaway}
+    The exercise illustrates how a course-level randomized design can estimate reminder assignment effects. A real field evaluation would be needed to establish policy relevance.
+  \end{block}
+\end{frame}
+\end{document}

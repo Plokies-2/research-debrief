@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Result Slides"
+  short_description: "Turn verified empirical results into editable Beamer slides"
+  default_prompt: "Use $research-result-slides to prepare editable TeX slides and a matching PDF from saved results. Verify the evidence."

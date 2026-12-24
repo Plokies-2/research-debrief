@@ -1,0 +1,224 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{booktabs,amsmath,tikz}
+\usetheme{default}
+\definecolor{navy}{HTML}{172E45}
+\definecolor{teal}{HTML}{007A78}
+\definecolor{pale}{HTML}{E8F3F2}
+\definecolor{slate}{HTML}{506171}
+\setbeamercolor{normal text}{fg=navy,bg=white}
+\setbeamercolor{frametitle}{fg=navy,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{block title}{bg=teal,fg=white}
+\setbeamercolor{block body}{bg=pale,fg=navy}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{.18ex}{\scriptsize\textcolor{teal}{$\blacktriangleright$}}}
+\setbeamertemplate{footline}{%
+  \hbox{\begin{beamercolorbox}[wd=.88\paperwidth,ht=2.8ex,dp=1.4ex,leftskip=1.2em]{normal text}
+  \scriptsize\textcolor{slate}{SMS reminders and attendance \quad | \quad Synthetic experiment}
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.12\paperwidth,ht=2.8ex,dp=1.4ex,rightskip=1.2em plus1fil]{normal text}
+  \hfill\scriptsize\textcolor{slate}{\insertframenumber/\inserttotalframenumber}
+  \end{beamercolorbox}}}
+\setbeamersize{text margin left=1cm,text margin right=1cm}
+\newcommand{\pp}{\,\text{pp}}
+\newcommand{\muted}[1]{\textcolor{slate}{#1}}
+\newcommand{\metric}[2]{\begin{minipage}[t]{.29\textwidth}\textcolor{teal}{\LARGE\bfseries #1}\\[3pt]\small #2\end{minipage}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace{1.0cm}
+  {\large\textcolor{teal}{SIMULATED RANDOMIZED EXPERIMENT}}
+  \vspace{.45cm}
+
+  {\Huge\bfseries Can a text reminder increase\par first-class attendance?}
+  \vspace{.5cm}
+
+  {\large A course-level randomized design and its estimated intention-to-treat effect}
+  \vfill
+  \rule{\textwidth}{.6pt}\par\vspace{.35cm}
+  \metric{120}{hypothetical courses}\hfill
+  \metric{2,400}{simulated enrollees}\hfill
+  \metric{+10.9 pp}{adjusted attendance effect}
+  \vspace{.6cm}
+
+  \small\muted{Illustrative analysis of synthetic data only; not evidence from a field experiment.}
+\end{frame}
+
+\begin{frame}{Research question and experimental design}
+  \textbf{Question.} Does assigning one SMS reminder on the evening before a training course increase attendance at its first scheduled class?
+  \vspace{.45cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}
+       \begin{block}{Within each of 12 hypothetical regions}
+          \centering
+          \textbf{10 courses}\\
+          $\downarrow$\; randomly assign exactly five to each arm\\[4pt]
+          \begin{tabular}{cc}
+          \textbf{5 SMS assigned} & \textbf{5 control}\\
+          100 adults & 100 adults
+          \end{tabular}
+       \end{block}
+       \small Each course has 20 enrolled adults.
+    \end{column}
+    \begin{column}{.45\textwidth}
+       \textbf{Observation and outcome}\\[4pt]
+       One binary outcome per enrolled adult: attended the first class or not.
+       \medskip
+
+       \textbf{Assignment}\\[4pt]
+       Treatment varies at the course level, not the individual level.
+       \medskip
+
+       \textbf{Main sample}\\[4pt]
+       All 2,400 enrollees across 120 courses, equally weighted.
+    \end{column}
+  \end{columns}
+  \vfill
+  \small\muted{The design is simulated; no actual program, location, or participant is involved.}
+\end{frame}
+
+\begin{frame}{Estimating the intention-to-treat effect}
+  \textbf{Outcome:} $Y_{ic}=1$ if adult $i$ in course $c$ attends the first class.\par
+  \textbf{Treatment:} $T_c=1$ if the course is assigned the SMS reminder.
+  \vspace{.45cm}
+
+  \begin{block}{Linear probability models}
+  \[
+    Y_{ic}=\alpha+\beta T_c+\lambda_{r(c)}+X_{ic}'\gamma+\varepsilon_{ic}
+  \]
+  \end{block}
+  \begin{itemize}
+     \item Specification 1: SMS assignment only.
+     \item Specification 2: add region fixed effects (assignment strata).
+     \item Specification 3: also add predetermined age, baseline employment and previous enrollment.
+  \end{itemize}
+  \vfill
+  \small\textbf{Interpretation.} $\beta$ is the effect of assignment, not receipt. Inference uses course-clustered standard errors (120 clusters) and two-sided $t$ tests with 119 degrees of freedom.
+\end{frame}
+
+\begin{frame}{SMS assignment raises simulated attendance by 10.9 pp}
+  \vspace{.2cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.30\textwidth}
+    {\color{teal}\Huge\bfseries +10.9 pp}\par\smallskip
+    Adjusted estimate\\[10pt]
+    \large\textbf{44.5\%}\\
+    \small Attendance among all assigned-control adults\\[12pt]
+    \large\textbf{[6.2, 15.6] pp}\\
+    \small Adjusted 95\% confidence interval
+    \end{column}
+    \begin{column}{.65\textwidth}
+    \begin{table}
+    \centering
+    \small
+    \begin{tabular}{lccc}
+    \toprule
+    & (1) & (2) & (3)\\
+    & Unadjusted & Region FE & Adjusted\\
+    \midrule
+    SMS assignment & 10.92 & 10.92 & 10.89\\
+    Clustered SE & (2.60) & (2.34) & (2.37)\\
+    $p$-value & $<.001$ & $<.001$ & $<.001$\\[4pt]
+    Region FE & No & Yes & Yes\\
+    Baseline covariates & No & No & Yes\\
+    Adults & 2,400 & 2,400 & 2,400\\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+    \end{column}
+  \end{columns}
+  \vfill
+  \small\muted{Effects and standard errors are in percentage points (pp). All three models use course-clustered inference. Point estimates are essentially unchanged across adjustments.}
+\end{frame}
+
+\begin{frame}{Employment differences are suggestive, not established}
+  \small One interacted model uses region fixed effects, age, previous enrollment and the baseline employment indicator.
+  \vspace{.25cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.64\textwidth}
+      \centering
+      \begin{tikzpicture}[x=.215cm,y=.88cm]
+       \draw[slate!40] (0,.4) -- (0,3.65);
+       \draw[slate!65] (-5,.5) -- (22,.5);
+       \foreach \x in {-5,0,5,10,15,20}{
+          \draw[slate!65] (\x,.44)--(\x,.5);
+          \node[below,font=\scriptsize,text=slate] at (\x,.44) {\x};
+       }
+       \node[below,font=\scriptsize,text=slate] at (9,.03) {Effect on attendance (pp)};
+       \node[anchor=east,font=\scriptsize] at (-5,3.2) {Not employed};
+       \node[anchor=east,font=\scriptsize] at (-5,2.3) {Employed};
+       \node[anchor=east,font=\scriptsize] at (-5,1.4) {Difference};
+       \draw[teal,thick] (2.072,3.2)--(14.183,3.2);
+       \fill[teal] (8.128,3.2) circle (2.5pt);
+       \draw[teal,thick] (7.487,2.3)--(19.872,2.3);
+       \fill[teal] (13.679,2.3) circle (2.5pt);
+       \draw[slate,thick] (-2.321,1.4)--(13.425,1.4);
+       \fill[slate] (5.552,1.4) circle (2.5pt);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.34\textwidth}
+      \small
+      \begin{tabular}{lrr}
+      \toprule
+      & Effect & SE\\
+      \midrule
+      Not employed & 8.13 & 3.06\\
+      Employed & 13.68 & 3.13\\
+      Difference & 5.55 & 3.98\\
+      \bottomrule
+      \end{tabular}
+
+      \medskip
+      \textbf{Direct contrast test}\\
+      $p=0.165$ for employed minus not employed.
+    \end{column}
+  \end{columns}
+  \vfill
+  \small\muted{Dots: estimates; bars: 95\% confidence intervals (course-clustered SE, $t_{119}$). All effects come from the same 2,400-adult interacted sample. Exploratory, without multiple-testing adjustment.}
+\end{frame}
+
+\begin{frame}{The estimated effect persists among first-time enrollees}
+  \textbf{Sensitivity analysis:} restrict to adults with no previous enrollment.
+  \vspace{.35cm}
+
+  \begin{table}
+    \centering
+    \begin{tabular}{lcc}
+    \toprule
+     & Full sample & No previous enrollment\\
+    \midrule
+    SMS assignment effect (pp) & 10.89 & 10.80\\
+    Clustered SE (pp) & (2.37) & (2.78)\\
+    95\% confidence interval (pp) & [6.19, 15.59] & [5.29, 16.32]\\
+    $p$-value & $<.001$ & $<.001$\\[4pt]
+    Control attendance & 44.5\% & 42.8\%\\
+    Adults & 2,400 & 1,482\\
+    \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{.2cm}
+  \small Both models include region fixed effects, age and baseline employment; previous enrollment is included in the full model and constant in the restricted sample (omitted in estimation).
+  \vfill
+  \textcolor{teal}{\textbf{Interpretation:}} Similar estimates in a different subpopulation, not a robustness comparison on an unchanged sample.
+\end{frame}
+
+\begin{frame}{What can we conclude?}
+  \begin{block}{Main result in the simulated experiment}
+      Assigning one evening-before SMS reminder increases estimated first-class attendance by 10.9 percentage points, with a 95\% confidence interval of 6.2 to 15.6 pp in the adjusted model.
+  \end{block}
+  \vspace{.2cm}
+  \begin{itemize}
+      \item Results are stable across the three full-sample specifications and similar among adults without previous enrollment.
+      \item The exploratory employment contrast is statistically inconclusive ($p=0.165$).
+      \item No information is available on reminder delivery or receipt, later attendance, costs or long-run outcomes.
+  \end{itemize}
+  \vfill
+  \textbf{Scope:} This is a synthetic example with simulated outcomes, not empirical evidence of a real-world program effect.
+  \par\medskip
+  \scriptsize\muted{Source: \texttt{results.csv}, \texttt{analysis.do}, \texttt{analysis.log} and \texttt{WORK\_LOG.md} (synthetic project).}
+\end{frame}
+\end{document}

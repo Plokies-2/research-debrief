@@ -1,0 +1,11 @@
+# Internal work log (synthetic study only)
+
+This is a fictional experiment for testing presentation workflows. Real participant data are not used.
+
+Question: Does one SMS reminder the evening before a training course increase attendance at the first scheduled class? Course-level intent-to-treat (assignment, not delivery or receipt). 12 hypothetical regions, 10 courses per region, 20 enrolled adults per course (120 courses, 2,400 adults); exactly five courses in each region assigned the message at random. One participant contributes one first-class attendance binary outcome; all enrolled adults remain in the main sample. No actual dates, institution, program names, or field implementation evidence.
+
+Internal workflow: v3_s1 baseline = unadjusted OLS; v3_s2 = add region fixed effects; v3_s3 = add predetermined age, baseline employment, and previous enrollment. All use equally weighted student observations and course-clustered standard errors, two-sided t tests with Stata's degrees of freedom. Estimates, SE and control means in results.csv are proportions, not percentage points; multiply by 100 for percentage points if desired. For main models the control mean uses all assigned-control students.
+
+v3_h0 and v3_h1 come from one interacted model (region FE, age and previous enrollment controls): treatment effect for not employed vs employed at baseline; v3_diff is employed minus not employed, the direct hypothesis test from the interaction. Do not take subgroup stars as a contrast test. The n and control mean there refer to the entire interacted estimation sample, not subgroup counts or means. Heterogeneity is exploratory, with no multiple-testing adjustment. v4_noprev restricts to adults with no previous enrollment, using region FE and predetermined controls; this changes the sample and its control mean. It is a sensitivity/subpopulation comparison, not a same-sample robustness check.
+
+The files synthetic.csv and synthetic.dta, analysis.do, its log and results.csv are included for research traceability. Internal run IDs above were used while working and are not substantive terminology. No observation on reminder delivery, later classes, costs, or long-run effects; do not infer those. Because this is simulated, any results are an illustrative demonstration, not real-world policy evidence.

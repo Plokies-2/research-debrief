@@ -1,0 +1,198 @@
+% !TeX program = xelatex
+% Synthetic study; numerical values transcribed from results.csv, verified against analysis.do/log.
+\documentclass[11pt,aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usepackage{kotex}
+\usepackage{amsmath,booktabs,array}
+\IfFontExistsTF{Malgun Gothic}{\setsanshangulfont{Malgun Gothic}}{}
+\definecolor{ink}{HTML}{173A53}
+\definecolor{accent}{HTML}{087C81}
+\definecolor{muted}{HTML}{536675}
+\definecolor{pale}{HTML}{EDF5F5}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{frametitle}{bg=ink,fg=white}
+\setbeamercolor{palette primary}{bg=ink,fg=white}
+\setbeamercolor{palette secondary}{bg=accent,fg=white}
+\setbeamercolor{palette tertiary}{bg=ink,fg=white}
+\setbeamercolor{takeaway}{bg=pale,fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{%
+\leavevmode\hbox{%
+\begin{beamercolorbox}[wd=.8\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=1em]{palette primary}가상 실험: 문자 알림과 첫 수업 출석\end{beamercolorbox}%
+\begin{beamercolorbox}[wd=.2\paperwidth,ht=2.6ex,dp=1.2ex,center]{palette secondary}\insertframenumber{} / \inserttotalframenumber\end{beamercolorbox}}}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\newcommand{\takeaway}[1]{\begin{beamercolorbox}[rounded=true,sep=2mm,wd=\linewidth]{takeaway}\textbf{#1}\end{beamercolorbox}}
+\newcommand{\noteinfo}[1]{\par\vspace{2mm}{\scriptsize\color{muted}#1\par}}
+\newcommand{\sig}[1]{\makebox[1.4em][l]{\textsuperscript{\scriptsize #1}}}
+\newcommand{\starlegend}{\(^{*}p<.10,\ ^{**}p<.05,\ ^{***}p<.01\)}
+\title{문자 알림은 첫 수업 출석률을 높이는가?}
+\subtitle{교육 과정 단위 무작위 배정 실험의 모의 분석}
+\date{}
+\begin{document}
+
+\begin{frame}[plain]
+\vspace{5mm}
+{\large\color{accent}\textbf{교육 참여와 행동경제학}}
+\vspace{6mm}
+
+{\LARGE\bfseries\color{ink}\inserttitle\par}
+\vspace{4mm}
+{\large\insertsubtitle\par}
+\vspace{10mm}
+\takeaway{가상 자료에서 문자 알림 배정은 첫 수업 출석 확률을 약 11\%p 높인다.}
+\vfill
+{\small\color{muted}실제 참여자나 현장 자료를 사용하지 않은 합성 데이터 연구}
+\end{frame}
+
+\begin{frame}{연구 질문: 수강 등록과 실제 출석 사이}
+\large 등록을 마친 성인에게 첫 수업 전날 저녁 문자 알림을 한 번 배정하면, 첫 수업에 더 많이 출석하는가?
+\vspace{5mm}
+
+\normalsize
+\begin{itemize}\setlength{\itemsep}{4mm}
+\item 등록 의사와 실제 참여의 차이는 교육 정책의 중요한 관심사다.
+\item 알림은 망각이나 일정 관리의 어려움을 줄일 수 있지만, 이 연구에서 해당 기제 자체를 관찰하지는 않는다.
+\item 결과변수: 등록자 개인의 첫 예정 수업 출석 여부 (출석 1, 결석 0).
+\end{itemize}
+\vfill
+\takeaway{관심 대상은 문자 수신 효과가 아니라 문자 알림에 배정되는 효과다.}
+\end{frame}
+
+\begin{frame}{연구 설계: 지역 내 과정 단위 무작위 배정}
+\centering
+\begin{beamercolorbox}[sep=2mm,rounded=true,wd=.8\linewidth,center]{takeaway}
+12개 가상 지역 \(\times\) 지역당 10개 과정
+\end{beamercolorbox}
+\vspace{1mm}
+
+{\Large\color{accent}\(\downarrow\)}\par
+지역마다 5개 과정씩 무작위 배정
+\vspace{2mm}
+
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{beamercolorbox}[sep=3mm,rounded=true,center]{takeaway}
+\textbf{문자 알림 배정}\par
+60개 과정 / 1,200명\par
+첫 수업 전날 저녁 1회
+\end{beamercolorbox}
+\column{.48\textwidth}
+\begin{beamercolorbox}[sep=3mm,rounded=true,center]{takeaway}
+\textbf{대조군}\par
+60개 과정 / 1,200명\par
+문자 알림 미배정
+\end{beamercolorbox}
+\end{columns}
+\vspace{3mm}
+{\Large\color{accent}\(\downarrow\)}\par
+\textbf{등록자 2,400명 전원}의 첫 수업 출석 여부 비교\par
+\noteinfo{과정당 성인 등록자 20명. 등록자당 관측치는 하나이며, 실제 조사 시기나 기관은 존재하지 않는다.}
+\end{frame}
+
+\begin{frame}{추정 전략: 문자 배정의 평균 효과}
+\[
+Y_{ic}=\alpha+\beta\,\mathrm{SMS}_c+\lambda_{r(c)}+X_i'\gamma+\varepsilon_{ic}
+\]
+\begin{itemize}\setlength{\itemsep}{2.5mm}
+\item \(Y_{ic}\): 과정 \(c\)에 등록한 개인 \(i\)의 첫 수업 출석 여부.
+\item \(\mathrm{SMS}_c\): 문자 알림에 배정된 과정이면 1, 아니면 0.
+\item \(\beta\): 문자 알림 \textbf{배정 효과(ITT)}. 선형확률모형을 사용하며, 모든 등록자를 동일하게 가중한다.
+\item 지역 고정효과 \(\lambda_{r(c)}\)와 사전 특성 \(X_i\)를 순차적으로 추가한다.
+\end{itemize}
+\vspace{2mm}
+\takeaway{배정이 과정 단위로 이루어지므로 표준오차도 과정 단위로 군집화한다.}
+\noteinfo{120개 군집, Stata의 잔차 자유도 119인 양측 t 검정. 가상 무작위 배정에 의한 효과로 해석한다.}
+\end{frame}
+
+% Source: results.csv rows v3_s1, v3_s2, v3_s3; analysis.do main loop.
+% Coefficients and SEs multiplied by 100, p < .01 for all three.
+\begin{frame}{주요 결과: 문자 알림 배정으로 출석률 약 11\%p 증가}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & (1) 기본 & (2) 지역 통제 & (3) 사전 특성 추가\\
+\midrule
+문자 알림 배정 (\%p)&10.92\sig{***}&10.92\sig{***}&\textbf{10.89}\sig{***}\\
+ & (2.60)\sig{}&(2.34)\sig{}&(2.37)\sig{}\\
+\midrule
+지역 고정효과 & 아니요 & 예 & 예\\
+연령, 취업, 이전 수강 & 아니요 & 아니요 & 예\\
+대조군 출석률 (\%) &44.5&44.5&44.5\\
+등록자 수 &2,400&2,400&2,400\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{3mm}
+\takeaway{사전 특성 통제 여부와 관계없이 효과 크기가 거의 같다.}
+\noteinfo{대조군 평균은 전체 대조군 등록자의 평균. 괄호: 과정 군집 표준오차(120개), 양측 t 검정(자유도 119). \starlegend.}
+\end{frame}
+
+% Source: results.csv v3_h0, v3_h1, v3_diff; analysis.do interacted model/lincom.
+% Direct difference p=.16523241; complete regression sample shared, not subgroup n.
+\begin{frame}{탐색 분석: 취업 여부에 따라 효과가 다른가?}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+사전 취업 상태 & 배정 효과 (\%p) & 양측 p값\\
+\midrule
+미취업 & 8.13\sig{***} & 0.0090\\
+ & (3.06)\sig{} & \\
+취업 & 13.68\sig{***} & 0.000026\\
+ & (3.13)\sig{} & \\
+\midrule
+취업 $-$ 미취업 & 5.55\sig{} & 0.1652\\
+ & (3.98)\sig{} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\takeaway{취업자의 효과 추정치가 더 크지만, 두 효과의 차이는 유의하지 않다.}
+\noteinfo{동일 상호작용 모형(지역 고정효과, 연령, 이전 수강 여부 통제), 전체 표본 2,400명. 직접 대비 검정; 탐색적 분석이며 다중검정 보정 없음. 과정 군집 표준오차(120개), 자유도 119. \starlegend.}
+\end{frame}
+
+% Source: results.csv v3_s3 and v4_noprev; analysis.log notes previous_enrollee omitted.
+\begin{frame}{표본 제한: 이전 수강 경험이 없는 등록자}
+\begin{center}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{13pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& 전체 등록자 & 이전 수강 경험 없음\\
+\midrule
+문자 알림 배정 (\%p) &10.89\sig{***}&10.80\sig{***}\\
+& (2.37)\sig{}&(2.78)\sig{}\\
+\midrule
+지역 고정효과 &예&예\\
+연령 및 취업 여부 통제 &예&예\\
+이전 수강 여부 통제 &예& 해당 없음\\
+대조군 출석률 (\%) &44.5&42.8\\
+등록자 수 &2,400&1,482\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{2mm}
+\takeaway{이전 수강 경험이 없는 등록자에서도 약 11\%p의 효과가 나타난다.}
+\noteinfo{표본이 달라지는 하위 집단 민감도 분석이지 동일 표본의 사양 검증은 아니다. 과정 군집 표준오차(120개), 양측 t 검정(자유도 119). \starlegend.}
+\end{frame}
+
+\begin{frame}{결론: 첫 수업 참여의 개선 가능성}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=3mm]{takeaway}
+\textbf{핵심 결과}\par\vspace{1mm}
+가상 표본에서 문자 알림 배정 시 첫 수업 출석 확률이 10.89\%p 증가한다. 같은 조건의 등록자 100명당 약 11명 추가 출석에 해당한다.
+\end{beamercolorbox}
+\vspace{4mm}
+\begin{itemize}\setlength{\itemsep}{3mm}
+\item 사전 특성을 추가하거나 이전 수강 경험 없는 표본으로 바꾸어도 유사한 추정치가 나타난다.
+\item 취업 여부에 따른 차이는 직접 검정에서 통계적으로 유의하지 않다.
+\item 문자 전달·수신, 후속 수업 출석, 장기 성과 또는 비용은 관찰되지 않았다.
+\end{itemize}
+\vfill
+\textbf{실제 정책 효과나 비용 대비 성과를 입증하지는 않는다.}\par
+\noteinfo{본 연구 결과는 합성 데이터로 수행한 모의 분석의 예시다.}
+\end{frame}
+\end{document}

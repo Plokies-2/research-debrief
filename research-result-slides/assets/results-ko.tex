@@ -1,0 +1,81 @@
+% !TeX program = xelatex
+% 가상 예제다. 새 연구의 질문, 자료, 수치, 검정과 해석으로 교체한다.
+\documentclass[10pt,aspectratio=169,xcolor=dvipsnames]{beamer}
+\usetheme{Madrid}
+\usepackage{kotex}
+\IfFontExistsTF{NanumGothic}{
+  \setsansfont[BoldFont=NanumGothicBold]{NanumGothic}
+  \setsanshangulfont[BoldFont=NanumGothicBold]{NanumGothic}
+}{}
+\usepackage{amsmath,amssymb,booktabs,array,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{HTML}{3131B2}
+\definecolor{muted}{HTML}{555555}
+\setbeamerfont{frametitle}{size=\fontsize{12}{14}\selectfont}
+\setbeamercolor{itemize item}{fg=NavyBlue}
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{title in head/foot}{fg=white}
+\setbeamercolor{question}{bg=navy!7,fg=navy}
+\setlength{\leftmargini}{1.5em}
+\setbeamersize{text margin left=4mm,text margin right=4mm}
+\renewcommand{\scriptsize}{\fontsize{7}{8.5}\selectfont}
+\newcommand{\src}[1]{\par\vspace{2pt}{\scriptsize\color{muted}#1\par}}
+\newcommand{\key}[1]{{\color{navy}\bfseries #1}}
+\newcommand{\hl}[1]{\(\mathbf{#1}\)}
+\newcommand{\ok}{\(\checkmark\)}
+\newcommand{\softbox}[1]{\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=3mm]{question}#1\end{beamercolorbox}}
+\newcommand{\tabstyle}{\small\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{8pt}}
+\newcommand{\sig}[1]{\makebox[1.35em][l]{\textsuperscript{\scriptsize #1}}}
+\newcommand{\siglegend}{\mbox{\(^{*}p<0.10,\ ^{**}p<0.05,\ ^{***}p<0.01\)}}
+\title[안내 문자와 출석]{안내 문자는 출석률을 높이는가?}
+\author[가상 예제]{}
+\date[]{}
+\begin{document}
+
+\begin{frame}[plain]
+\centering
+\vspace{8mm}
+{\fontsize{20}{25}\selectfont\color{navy}\bfseries\inserttitle\par}
+\vspace{5mm}
+{\large 교육 과정별 무작위 배정\par}
+\vspace{13mm}
+{\small\color{muted}조판 예시용 가상 자료\par}
+\end{frame}
+
+\begin{frame}{누가 문자를 받았는가}
+\softbox{\large\bfseries 수업 전날 안내 문자를 받은 과정과 받지 않은 과정의 출석률을 비교한다.}
+\vspace{5mm}
+\begin{itemize}\setlength{\itemsep}{3mm}
+\item \key{표본} \quad 가상의 120개 교육 과정에 등록한 성인 2,400명
+\item \key{배정} \quad 지역 안에서 과정의 절반을 무작위로 골라 등록자에게 안내 문자를 발송
+\item \key{결과} \quad 등록자별 첫 수업 출석이면 $Y=1$, 결석이면 $Y=0$
+\end{itemize}
+\end{frame}
+
+% 가상 수치다. 실제 사용 시 결과 파일, 시트, 모형과 행 식별자를 여기에 기록한다.
+% 예시 양측 p값은 순서대로 0.084, 0.024, 0.003이다. 표시 계수로 역산하지 않는다.
+\begin{frame}{안내 문자와 첫 수업 출석률}
+\[
+  Y_{ic}=\alpha+\beta\,\mathrm{SMS}_{c}
+     +\lambda_{\text{지역}}+X_i'\gamma+\varepsilon_{ic}
+\]
+\begin{center}\tabstyle
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & (1) 기본 & (2) 지역 & (3) 사전 특성\\
+\midrule
+문자 발송 배정 (\%p) &\hl{3.48}\sig{*}&\hl{3.42}\sig{**}&\hl{3.32}\sig{***}\\
+ & (2.00)\sig{}&(1.50)\sig{}&(1.10)\sig{}\\
+\midrule
+지역 고정효과 &&\ok&\ok\\
+연령과 이전 수강 횟수 &&&\ok\\
+대조군 출석률 (\%) &72.0&72.0&72.0\\
+등록자 수 &2,400&2,400&2,400\\
+\bottomrule
+\end{tabular}
+\end{center}
+\small\key{문자를 보내도록 배정된 과정에서는} 등록자 100명당 약 3명이 더 출석했다.
+\src{가상 자료. 등록자별 동일 가중 OLS. 괄호는 과정별 군집 표준오차다. 양측 검정 \siglegend.}
+\end{frame}
+\end{document}

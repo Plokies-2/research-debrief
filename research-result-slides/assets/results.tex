@@ -1,0 +1,94 @@
+% !TeX program = pdflatex
+% Entirely synthetic example. Replace all study details and numbers.
+\documentclass[10pt,aspectratio=169,xcolor=dvipsnames]{beamer}
+\usetheme{Madrid}
+\usepackage{booktabs,amsmath,amssymb}
+\definecolor{navy}{HTML}{3131B2}
+\definecolor{muted}{HTML}{555555}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{itemize item}{fg=NavyBlue}
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=6mm,text margin right=6mm}
+\newcommand{\sig}[1]{\makebox[1.35em][l]{\textsuperscript{\scriptsize #1}}}
+\newcommand{\siglegend}{\(\,^{*}p<0.10,\ ^{**}p<0.05,\ ^{***}p<0.01\)}
+\newcommand{\key}[1]{\textcolor{navy}{\textbf{#1}}}
+
+\title[Reminders and attendance]{Do reminders increase class attendance?}
+\author[Illustrative example]{Synthetic example}
+\date{}
+\begin{document}
+
+\begin{frame}[plain]
+  \vfill
+  {\centering
+    {\color{navy}\LARGE\bfseries\inserttitle\par}
+    \vspace{5mm}
+    {\large Random assignment across training courses\par}
+    \vspace{8mm}
+    {\small\color{muted}Synthetic figures for a typesetting demonstration\par}
+  }
+  \vfill
+\end{frame}
+
+\begin{frame}{Who received a reminder?}
+  \begin{block}{Research question}
+    Compare first-class attendance in courses assigned a text reminder with courses that were not.
+  \end{block}
+  \vspace{3mm}
+  \begin{itemize}\setlength{\itemsep}{2mm}
+    \item \key{Sample:} 2,400 adults enrolled in 120 hypothetical courses.
+    \item \key{Assignment:} Half of the courses in each region were randomly assigned reminders.
+    \item \key{Outcome:} First-class attendance, measured at the participant level.
+  \end{itemize}
+\end{frame}
+
+% Synthetic evidence: example-results.csv, models 1--3, term reminder.
+% Illustrative p-values: .084, .024, .003.
+\begin{frame}{Reminders and first-class attendance}
+  \[
+    Y_{ic}=\alpha+\beta\,\mathrm{SMS}_{c}+\lambda_r+X_i'\gamma+\varepsilon_{ic}
+  \]
+  {\centering\small
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      & (1) Baseline & (2) Region & (3) Controls\\
+      \midrule
+      Assigned reminder (pp) & \textbf{3.48}\sig{*} & \textbf{3.42}\sig{**} & \textbf{3.32}\sig{***}\\
+      & (2.00)\sig{} & (1.50)\sig{} & (1.10)\sig{}\\
+      \midrule
+      Region fixed effects & & \(\checkmark\) & \(\checkmark\)\\
+      Baseline characteristics & & & \(\checkmark\)\\
+      Control mean (\%) & 72.0 & 72.0 & 72.0\\
+      Participants & 2,400 & 2,400 & 2,400\\
+      \bottomrule
+    \end{tabular}\par
+  }
+  \vspace{2mm}
+  \small\key{Interpretation:} about three additional participants per 100 attended.
+  \par\scriptsize\color{muted}
+  Synthetic estimates. Equal participant weights; course-clustered standard errors in parentheses.
+  Region effects and baseline covariates enter only where indicated.
+  Two-sided tests: \siglegend.
+\end{frame}
+
+% Synthetic evidence: example-results.csv, model contrast, term difference.
+\begin{frame}{Do the two specifications differ?}
+  \begin{center}
+    \small
+    \begin{tabular}{@{}lc@{}}
+      \toprule
+      Direct contrast & Estimate (pp)\\
+      \midrule
+      Model (3) minus model (1) & $-0.16$\sig{}\\
+      & (0.85)\sig{}\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \vspace{5mm}
+  \key{Interpretation:} the example does not establish a difference between the two coefficients.
+  \par\smallskip\scriptsize\color{muted}
+  Synthetic direct test: \(p=0.851\). Standard error is from the contrast, not inferred from the separate standard errors. Failure to reject is not evidence of equivalence.
+\end{frame}
+\end{document}

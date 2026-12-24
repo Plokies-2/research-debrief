@@ -1,0 +1,193 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% Compile twice with XeLaTeX (Malgun Gothic is installed on Windows).
+\usepackage{fontspec}
+\setsansfont{Malgun Gothic}
+\usefonttheme{professionalfonts}
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage{booktabs}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{17324A}
+\definecolor{accent}{HTML}{007C83}
+\definecolor{muted}{HTML}{556779}
+\definecolor{pale}{HTML}{E8F4F3}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamercolor{block title}{fg=white,bg=accent}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{frametitle}{\vspace{3mm}\insertframetitle\par\vspace{1mm}{\color{accent}\rule{\linewidth}{0.8pt}}}
+\setbeamertemplate{footline}{\hspace{9mm}\color{muted}\scriptsize 모의 실험 · 연구 결과 발표\hfill\insertframenumber/\inserttotalframenumber\hspace{9mm}\vspace{3mm}}
+\newcommand{\takeaway}[1]{\begin{beamercolorbox}[rounded=true,sep=2mm,wd=\linewidth]{block body}\textbf{#1}\end{beamercolorbox}}
+\newcommand{\sourcenote}[1]{{\scriptsize\color{muted}#1}}
+\begin{document}
+
+\begin{frame}[plain]
+\vspace{8mm}
+{\large\color{accent}\textbf{교육 참여와 정보 개입} \hfill \small 모의 실험 자료}
+\vspace{7mm}
+
+{\Huge\bfseries 문자 알림은 첫 수업 출석을\\[1mm] 높이는가?}
+\vspace{4mm}
+
+{\large 과정 단위 무작위 배정 실험의 출석 효과}
+\vspace{10mm}
+
+\begin{beamercolorbox}[rounded=true,sep=4mm,wd=\linewidth]{block body}
+{\LARGE\bfseries +10.89\,\%p}\hspace{2mm} 첫 수업 출석에 대한 보정 후 배정 효과\\[1mm]
+\small 12개 가상 지역 · 120개 교육 과정 · 등록 성인 2,400명
+\end{beamercolorbox}
+\vfill
+\sourcenote{가상 자료로 구성한 분석 사례이며 실제 교육 프로그램의 효과를 추정한 연구가 아니다.}
+\end{frame}
+
+\begin{frame}{연구 질문과 실험 설계}
+\textbf{질문:} 교육 과정 첫 수업 전날 저녁에 문자 알림을 보내도록 배정하면 출석이 증가하는가?
+\vspace{4mm}
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={align=center,rounded corners=2pt,minimum height=12mm},x=1cm,y=1cm]
+\node[draw=accent,fill=pale,text width=35mm] (r) at (0,0) {12개 지역\\지역마다 10개 과정};
+\node[fill=accent,text=white,text width=36mm] (t) at (5,1) {문자 배정\\60과정 · 1,200명};
+\node[draw=accent,fill=pale,text width=36mm] (c) at (5,-1) {문자 미배정\\60과정 · 1,200명};
+\node[draw=ink,text width=28mm] (y) at (10,0) {첫 수업\\출석 여부};
+\draw[->,thick,accent] (r)--(t);
+\draw[->,thick,accent] (r)--(c);
+\draw[->,thick,accent] (t)--(y);
+\draw[->,thick,accent] (c)--(y);
+\end{tikzpicture}
+\end{center}
+\vspace{2mm}
+\begin{itemize}
+\item 각 지역에서 10개 과정 중 정확히 5개를 무작위로 문자 배정.
+\item 과정마다 등록 성인 20명. 등록자 전원을 분석하며 출석은 0/1로 측정.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{추정 대상: 문자 수신이 아닌 배정 효과}
+\takeaway{과정 단위로 배정된 문자 알림의 평균 ITT(intent-to-treat) 효과를 추정한다.}
+\vspace{4mm}
+\[
+Y_{ic}=\alpha+\beta T_c+\gamma_{r(c)}+X_i'\delta+\varepsilon_{ic}
+\]
+\begin{itemize}
+\item $Y_{ic}$: 과정 $c$에 등록한 성인 $i$의 첫 수업 출석 여부
+\item $T_c$: 과정의 문자 알림 배정 여부 (0/1)
+\item $\gamma_{r(c)}$: 지역 고정효과, $X_i$: 연령·기초 취업 여부·과거 등록 여부
+\end{itemize}
+\vspace{3mm}
+세 가지 선형확률모형을 비교: 무보정 OLS → 지역 고정효과 → 사전 특성 추가.
+\vfill
+\sourcenote{개인 관측치를 동일하게 가중한다. 표준오차는 무작위 배정 단위인 과정에서 군집화(120개)하며 양측 $t$ 검정을 사용한다(자유도 119). 실제 전달·수신 여부는 관측하지 않았다.}
+\end{frame}
+
+\begin{frame}{주 결과: 출석 확률이 약 11\%p 증가}
+\begin{center}
+\setlength{\tabcolsep}{10pt}
+\small\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{lrrr}
+\toprule
+& (1) 무보정 & (2) 지역 보정 & (3) 특성 추가 \\
+\midrule
+문자 배정 효과 (\%p) & 10.92 & 10.92 & \textbf{10.89} \\
+군집 표준오차 & (2.60) & (2.34) & (2.37) \\
+$p$값 & $<$0.001 & $<$0.001 & $<$0.001 \\
+지역 고정효과 & 아니오 & 예 & 예 \\
+사전 특성 & 아니오 & 아니오 & 예 \\
+관측치 & 2,400 & 2,400 & 2,400 \\
+대조군 평균 (\%) & 44.50 & 44.50 & 44.50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{3mm}
+\takeaway{보정 후 효과: 10.89\%p (95\% 신뢰구간 6.19--15.59\%p).}
+\vfill
+\sourcenote{동일 표본·과정 군집 표준오차. 사전 특성: 연령, 기초 취업, 과거 등록 여부. 자료: results.csv.}
+\end{frame}
+
+\begin{frame}{탐색 분석: 기초 취업 여부에 따른 효과 차이}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.177cm,y=0.72cm]
+\draw[gray!40] (0,0)--(0,3.3);
+\foreach \x in {-5,0,5,10,15,20} {
+ \draw[gray!40] (\x,0)--(\x,-0.12);
+ \node[below,font=\scriptsize] at (\x,-0.13) {\x};
+}
+\draw[gray!65] (-5,0)--(23,0);
+\node[anchor=east,font=\small] at (-5,2.75) {미취업};
+\node[anchor=east,font=\small] at (-5,1.75) {취업};
+\node[anchor=east,font=\small] at (-5,0.75) {취업−미취업};
+\draw[accent,very thick] (2.07,2.75)--(14.18,2.75);
+\fill[accent] (8.13,2.75) circle (2.5pt);
+\draw[accent,very thick] (7.49,1.75)--(19.87,1.75);
+\fill[accent] (13.68,1.75) circle (2.5pt);
+\draw[ink,very thick] (-2.32,0.75)--(13.42,0.75);
+\fill[ink] (5.55,0.75) circle (2.5pt);
+\node[below,font=\scriptsize] at (9,-0.65) {출석 ITT (\%p), 95\% 신뢰구간};
+\end{tikzpicture}
+\end{center}
+\end{column}
+\begin{column}{0.40\textwidth}
+\small
+\begin{tabular}{lrr}
+\toprule
+& 효과 (\%p) & $p$값\\
+\midrule
+미취업 & 8.13 & 0.009\\
+취업 & 13.68 & $<$0.001\\
+직접 차이 & 5.55 & 0.165\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\vspace{4mm}
+\takeaway{취업자의 점추정치가 더 높지만, 직접적인 효과 차이 검정은 통계적으로 유의하지 않다.}
+\vfill
+\sourcenote{동일 상호작용 모형(전체 2,400명, 지역 FE, 연령·과거 등록 보정). 과정 군집 SE: 3.06, 3.13, 3.98\%p. 탐색적 분석, 다중검정 보정 없음.}
+\end{frame}
+
+\begin{frame}{하위표본 분석: 과거 등록 경험이 없는 성인}
+\begin{center}
+\setlength{\tabcolsep}{15pt}
+\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{lrr}
+\toprule
+& 전체 표본 & 과거 등록 경험 없음 \\
+\midrule
+문자 배정 효과 (\%p) & 10.89 & 10.80 \\
+군집 표준오차 & (2.37) & (2.78) \\
+$p$값 & $<$0.001 & $<$0.001 \\
+대조군 출석률 (\%) & 44.50 & 42.82 \\
+관측치 & 2,400 & 1,482 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{3mm}
+\takeaway{등록 경험이 없는 성인에서도 양의 효과를 추정한다(95\% 신뢰구간 약 5.29--16.32\%p).}
+\vfill
+\sourcenote{지역 FE 및 사전 특성 보정(하위표본에서 과거 등록은 상수). 표본이 달라 동일 표본 강건성 검정은 아니다.}
+\end{frame}
+
+\begin{frame}{결론과 해석의 범위}
+\begin{block}{모의 실험이 보여주는 것}
+\begin{itemize}
+\item 무작위 배정된 문자 알림은 모의 자료에서 첫 수업 출석을 약 11\%p 높인다.
+\item 사전 특성을 보정해도 점추정치가 거의 변하지 않는다.
+\item 기초 취업 여부에 따른 효과 차이가 있다는 명확한 증거는 없다.
+\end{itemize}
+\end{block}
+\vspace{3mm}
+\textbf{알 수 없는 것}
+\begin{itemize}
+\item 실제 문자 전달·수신의 효과, 이후 수업 출석, 장기 성과 및 비용.
+\item 실제 현장에서도 유사한 효과가 나타날지 여부.
+\end{itemize}
+\vfill
+\sourcenote{재현 자료: analysis.do (생성과 추정), analysis.log (실행 기록), results.csv (추정치), synthetic.csv 및 synthetic.dta (가상 개인 자료), WORK\_LOG.md (설계 및 해석 기록).}
+\end{frame}
+\end{document}

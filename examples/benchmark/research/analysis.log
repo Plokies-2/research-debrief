@@ -1,0 +1,296 @@
+. do analysis.do
+
+. clear all
+
+. set more off
+
+. set seed 25122026
+
+. set obs 120
+Number of observations (_N) was 0, now 120.
+
+. gen course_id = _n
+
+. gen region = ceil(course_id / 10)
+
+. gen double assign_rank = runiform()
+
+. bysort region (assign_rank): gen byte treatment_sms = _n <= 5
+
+. gen double course_shock = rnormal(0,.35)
+
+. expand 20
+(2,280 observations created)
+
+. bysort course_id: gen student_no = _n
+
+. gen byte baseline_employed = runiform() < .50
+
+. gen double age = round(20 + 25*runiform())
+
+. gen byte previous_enrollee = runiform()<.38
+
+. gen double prob = invlogit(-.35 + .20*treatment_sms + .20*baseline_employed +
+>  .37*treatment_sms*baseline_employed + .018*(age-32) + .16*previous_enrollee
+> + course_shock + .025*(region-6.5))
+
+. gen byte first_class_attended = runiform()<prob
+
+. drop prob course_shock assign_rank
+
+. sort course_id student_no
+
+. save "synthetic.dta", replace
+(file synthetic.dta not found)
+file synthetic.dta saved
+
+. export delimited using "synthetic.csv", replace
+(file synthetic.csv not found)
+file synthetic.csv saved
+
+. tempname h
+
+. postfile `h' str12 block str12 run_id str40 term double estimate se p_value n
+>  df control_mean using "results_tmp.dta", replace
+(file results_tmp.dta not found)
+
+. quietly summarize first_class_attended if treatment_sms==0
+
+. local control = r(mean)
+
+. foreach spec in 1 2 3 {
+  2.     if `spec' == 1 regress first_class_attended treatment_sms, vce(cluster
+>  course_id)
+  3.     if `spec' == 2 regress first_class_attended treatment_sms i.region, vc
+> e(cluster course_id)
+  4.     if `spec' == 3 regress first_class_attended treatment_sms i.region age
+>  baseline_employed previous_enrollee, vce(cluster course_id)
+  5.     local n = e(N)
+  6.     local df = e(df_r)
+  7.     lincom treatment_sms
+  8.     post `h' ("main") ("v3_s`spec'") ("treatment_sms") (r(estimate)) (r(se
+> )) (r(p)) (`n') (`df') (`control')
+  9. }
+
+Linear regression                               Number of obs     =      2,400
+                                                F(1, 119)         =      17.61
+                                                Prob > F          =     0.0001
+                                                R-squared         =     0.0119
+                                                Root MSE          =     .49722
+
+                            (Std. err. adjusted for 120 clusters in course_id)
+------------------------------------------------------------------------------
+             |               Robust
+first_clas~d | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+treatment_~s |   .1091667   .0260142     4.20   0.000     .0576559    .1606775
+       _cons |       .445   .0187047    23.79   0.000     .4079628    .4820372
+------------------------------------------------------------------------------
+
+ ( 1)  treatment_sms = 0
+
+------------------------------------------------------------------------------
+first_clas~d | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |   .1091667   .0260142     4.20   0.000     .0576559    .1606775
+------------------------------------------------------------------------------
+
+Linear regression                               Number of obs     =      2,400
+                                                F(12, 119)        =       4.84
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0275
+                                                Root MSE          =     .49441
+
+                            (Std. err. adjusted for 120 clusters in course_id)
+------------------------------------------------------------------------------
+             |               Robust
+first_clas~d | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+treatment_~s |   .1091667   .0234103     4.66   0.000     .0628119    .1555215
+             |
+      region |
+          2  |       -.07   .0571485    -1.22   0.223    -.1831597    .0431597
+          3  |        .02   .0729494     0.27   0.784    -.1244471    .1644471
+          4  |      -.015   .0643401    -0.23   0.816    -.1423998    .1123998
+          5  |       -.04   .0525282    -0.76   0.448    -.1440111    .0640111
+          6  |       .005   .0647327     0.08   0.939    -.1231772    .1331772
+          7  |        .02   .0634246     0.32   0.753     -.105587     .145587
+          8  |       .075   .0578353     1.30   0.197    -.0395196    .1895196
+          9  |      -.045    .059661    -0.75   0.452    -.1631348    .0731348
+         10  |       .165   .0623942     2.64   0.009     .0414532    .2885468
+         11  |        .09   .0577659     1.56   0.122    -.0243822    .2043822
+         12  |        .03   .0590527     0.51   0.612    -.0869303    .1469303
+             |
+       _cons |   .4254167   .0486701     8.74   0.000      .329045    .5217884
+------------------------------------------------------------------------------
+
+ ( 1)  treatment_sms = 0
+
+------------------------------------------------------------------------------
+first_clas~d | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |   .1091667   .0234103     4.66   0.000     .0628119    .1555215
+------------------------------------------------------------------------------
+
+Linear regression                               Number of obs     =      2,400
+                                                F(15, 119)        =       6.55
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0440
+                                                Root MSE          =     .49051
+
+                            (Std. err. adjusted for 120 clusters in course_id)
+------------------------------------------------------------------------------
+             |               Robust
+first_clas~d | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+treatment_~s |   .1088851   .0237273     4.59   0.000     .0619026    .1558675
+             |
+      region |
+          2  |  -.0765384   .0570583    -1.34   0.182    -.1895196    .0364428
+          3  |    .010469   .0723371     0.14   0.885    -.1327657    .1537037
+          4  |  -.0201075   .0631971    -0.32   0.751     -.145244    .1050291
+          5  |  -.0423327   .0522008    -0.81   0.419    -.1456956    .0610302
+          6  |  -.0028699   .0656046    -0.04   0.965    -.1327736    .1270339
+          7  |   .0134032    .063865     0.21   0.834    -.1130558    .1398622
+          8  |   .0670622   .0583172     1.15   0.252    -.0484116    .1825361
+          9  |  -.0458927   .0607051    -0.76   0.451     -.166095    .0743095
+         10  |   .1510275   .0635135     2.38   0.019     .0252645    .2767905
+         11  |   .0864942   .0585011     1.48   0.142    -.0293438    .2023322
+         12  |   .0128516   .0593974     0.22   0.829    -.1047611    .1304643
+             |
+         age |   .0039769   .0013966     2.85   0.005     .0012116    .0067423
+baseline_e~d |   .1092356    .020087     5.44   0.000     .0694614    .1490098
+previous_e~e |   .0381581   .0196991     1.94   0.055    -.0008481    .0771642
+       _cons |   .2343646   .0670705     3.49   0.001     .1015584    .3671708
+------------------------------------------------------------------------------
+
+ ( 1)  treatment_sms = 0
+
+------------------------------------------------------------------------------
+first_clas~d | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |   .1088851   .0237273     4.59   0.000     .0619026    .1558675
+------------------------------------------------------------------------------
+
+. regress first_class_attended i.treatment_sms##i.baseline_employed i.region ag
+> e previous_enrollee, vce(cluster course_id)
+
+Linear regression                               Number of obs     =      2,400
+                                                F(16, 119)        =       6.15
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0448
+                                                Root MSE          =     .49042
+
+                            (Std. err. adjusted for 120 clusters in course_id)
+------------------------------------------------------------------------------
+             |               Robust
+first_clas~d | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+1.treatmen~s |   .0812756   .0305829     2.66   0.009     .0207184    .1418327
+1.baseline~d |   .0815603   .0263915     3.09   0.002     .0293024    .1338182
+             |
+treatment_~s#|
+baseline_e~d |
+        1 1  |   .0555164   .0397605     1.40   0.165    -.0232134    .1342463
+             |
+      region |
+          2  |  -.0766783    .056617    -1.35   0.178    -.1887856    .0354291
+          3  |   .0093784   .0716968     0.13   0.896    -.1325885    .1513452
+          4  |  -.0199448   .0630039    -0.32   0.752    -.1446988    .1048092
+          5  |   -.044114   .0518059    -0.85   0.396    -.1466949     .058467
+          6  |  -.0033109   .0652972    -0.05   0.960    -.1326059    .1259842
+          7  |   .0131121   .0633914     0.21   0.836    -.1124091    .1386334
+          8  |   .0654171   .0579702     1.13   0.261    -.0493697    .1802039
+          9  |  -.0458294    .060356    -0.76   0.449    -.1653403    .0736816
+         10  |   .1508618   .0631122     2.39   0.018     .0258934    .2758301
+         11  |   .0860716   .0579515     1.49   0.140    -.0286782    .2008213
+         12  |   .0100555   .0588994     0.17   0.865    -.1065712    .1266822
+             |
+         age |   .0040361   .0014042     2.87   0.005     .0012557    .0068164
+previous_e~e |    .037959   .0196361     1.93   0.056    -.0009225    .0768404
+       _cons |   .2468366   .0664609     3.71   0.000     .1152374    .3784358
+------------------------------------------------------------------------------
+
+. local n = e(N)
+
+. local df = e(df_r)
+
+. quietly lincom 1.treatment_sms
+
+. post `h' ("hetero") ("v3_h0") ("not_employed") (r(estimate)) (r(se)) (r(p)) (
+> `n') (`df') (`control')
+
+. quietly lincom 1.treatment_sms+1.treatment_sms#1.baseline_employed
+
+. post `h' ("hetero") ("v3_h1") ("employed") (r(estimate)) (r(se)) (r(p)) (`n')
+>  (`df') (`control')
+
+. quietly lincom 1.treatment_sms#1.baseline_employed
+
+. post `h' ("hetero") ("v3_diff") ("difference") (r(estimate)) (r(se)) (r(p)) (
+> `n') (`df') (`control')
+
+. regress first_class_attended treatment_sms i.region age baseline_employed pre
+> vious_enrollee if previous_enrollee==0, vce(cluster course_id)
+note: previous_enrollee omitted because of collinearity.
+
+Linear regression                               Number of obs     =      1,482
+                                                F(14, 119)        =       6.31
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0447
+                                                Root MSE          =     .49094
+
+                            (Std. err. adjusted for 120 clusters in course_id)
+------------------------------------------------------------------------------
+             |               Robust
+first_clas~d | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+treatment_~s |   .1080361   .0278415     3.88   0.000     .0529071     .163165
+             |
+      region |
+          2  |  -.1143842   .0684393    -1.67   0.097    -.2499007    .0211324
+          3  |   -.053236   .0813931    -0.65   0.514    -.2144025    .1079305
+          4  |  -.0633757   .0814787    -0.78   0.438    -.2247117    .0979603
+          5  |  -.1049708   .0601677    -1.74   0.084    -.2241088    .0141673
+          6  |  -.0938292   .0728734    -1.29   0.200    -.2381258    .0504675
+          7  |  -.0637442   .0737272    -0.86   0.389    -.2097314    .0822431
+          8  |    .009338   .0656125     0.14   0.887    -.1205812    .1392573
+          9  |  -.1502016    .072767    -2.06   0.041    -.2942876   -.0061155
+         10  |   .1068406   .0733873     1.46   0.148    -.0384737    .2521549
+         11  |   .0393248   .0662942     0.59   0.554    -.0919444     .170594
+         12  |  -.0213071   .0696148    -0.31   0.760    -.1591513    .1165372
+             |
+         age |   .0036058   .0018362     1.96   0.052    -.0000301    .0072417
+baseline_e~d |   .1027278    .024718     4.16   0.000     .0537836     .151672
+previous_e~e |          0  (omitted)
+       _cons |   .3049238   .0785981     3.88   0.000     .1492918    .4605559
+------------------------------------------------------------------------------
+
+. local n = e(N)
+
+. local df = e(df_r)
+
+. quietly summarize first_class_attended if e(sample)&treatment_sms==0
+
+. local ctrl_sub = r(mean)
+
+. quietly lincom treatment_sms
+
+. post `h' ("robust") ("v4_noprev") ("treatment_sms") (r(estimate)) (r(se)) (r(
+> p)) (`n') (`df') (`ctrl_sub')
+
+. postclose `h'
+
+. use "results_tmp.dta", clear
+
+. format estimate se p_value control_mean %21.15g
+
+. export delimited using "results.csv", replace
+(file results.csv not found)
+file results.csv saved
+
+. display "SLIDES_FIXTURE_COMPLETE"
+SLIDES_FIXTURE_COMPLETE
+
+.
+end of do-file
