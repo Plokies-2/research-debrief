@@ -1,6 +1,6 @@
 ---
 name: research-result-slides
-description: Create or update editable LaTeX Beamer slides and a matching PDF from completed empirical research results. Use for research presentations and requests to summarize completed empirical research results in a PDF, including a brief request such as "Summarize the results in a PDF" or "결과를 PDF로 정리해". Not for ordinary progress updates, exploratory analysis, explicit prose reports, or requests limited to chat.
+description: Create or update editable LaTeX Beamer slides and a matching PDF from completed empirical research results. Use for research presentations and requests such as "presentation slides", "slides", "Beamer", "발표 슬라이드", "슬라이드", "발표자료", "연구 발표자료", "Summarize the results in a PDF", or "결과를 PDF로 정리해" when the context is empirical research. Not for unrelated slides, ordinary progress updates, exploratory analysis, explicit prose reports, or requests limited to chat.
 ---
 
 # Research result slides
